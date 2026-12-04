@@ -17,7 +17,7 @@ pf-shop を作る中でつまずいたことと、原因・解決・学んだこ
 - **原因**: .env に APP_TIMEZONE=Asia/Tokyo を書いていたが、config/app.php の timezone が 'UTC' で固定されていて、.env を読んでいなかった
 - **解決**: config/app.php の timezone を env('APP_TIMEZONE', 'UTC') の形にした
 - **学び**: .env は config/ のファイルが env() で読んで初めて効く。.env を変えて効かないときは、config/ 側を見る
-
+- **学び(追記)**: env('APP_TIMEZONE', 'UTC') の 'UTC' は .env に値が無いときの予備。GitHub からは .env が見えないので、「UTC のままでは?」と聞かれたら、この仕組みと確認方法を説明する
 
 ## パスワード変更
 
