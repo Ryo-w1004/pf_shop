@@ -11,8 +11,26 @@ pf-shop を作る中でつまずいたことと、原因・解決・学んだこ
 | 学び | 次から何に気をつけるか |
 
 ---
+### casts の書き方を取り違えた
+- 結果: `'listing' => ProductStatus::Listing` と書いた
+- 原因: casts の左は「列名」、右は「翻訳方法(型)」なのに、左に値、右に1つの case を書いた
+- 直し方: `'status' => ProductStatus::class`
+- 学び: `'password' => 'hashed'` と同じ形。右は特定の値ではなく「どう翻訳するか」
 
-## パスワード変更(Lesson 15)
+### 全角スペースで構文エラー
+- 結果: `=>　ProductStatus` の間が全角スペースだった
+- 原因: 日本語入力のまま打った
+- 学び: PHP は全角スペースを空白と認識しない。目で見つけにくいので、エディタで全角スペースを表示する設定にしておく
+
+
+### APP_TIMEZONE を入れたのに時刻が9時間ずれる
+- **症状**: Seeder で入れたデータの created_at が UTC(日本時間の9時間前)になっていた
+- **原因**: .env に APP_TIMEZONE=Asia/Tokyo を書いていたが、config/app.php の timezone が 'UTC' で固定されていて、.env を読んでいなかった
+- **解決**: config/app.php の timezone を env('APP_TIMEZONE', 'UTC') の形にした
+- **学び**: .env は config/ のファイルが env() で読んで初めて効く。.env を変えて効かないときは、config/ 側を見る
+- **学び(追記)**: env('APP_TIMEZONE', 'UTC') の 'UTC' は .env に値が無いときの予備。GitHub からは .env が見えないので、「UTC のままでは?」と聞かれたら、この仕組みと確認方法を説明する
+
+## パスワード変更
 
 ### 入力欄の name を取り違えた
 - **症状**: 新しいパスワードの欄に `name="current_password"` を付けていた
